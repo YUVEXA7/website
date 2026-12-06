@@ -55,6 +55,28 @@ export function AiIcon({ className = '' }) {
   )
 }
 
+export function BriefcaseIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="4.8" y="10.8" width="22.4" height="15.4" rx="3.2" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M11.8 10.8V8.7c0-1.3 1-2.3 2.3-2.3h3.8c1.3 0 2.3 1 2.3 2.3v2.1M5 17h22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.7 17v4.1h4.6V17"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function LayersIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">

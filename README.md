@@ -1,7 +1,7 @@
 # Yuvexa Landing Page
 
-Marketing site for Yuvexa — a product studio building digital products across
-web, mobile, AI, and SaaS.
+Marketing site for Yuvexa — an edtech company helping students learn in-demand
+skills, build real projects, and get placement support.
 
 ## Stack
 

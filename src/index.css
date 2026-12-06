@@ -118,17 +118,22 @@ h2 {
   filter: blur(30px);
 }
 
-.wave-field {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  height: clamp(330px, 42vh, 440px);
-  pointer-events: none;
+.hero-stage {
+  position: relative;
 }
 
-.wave-field svg {
+.hero-stage .wave-field {
+  position: absolute;
+  bottom: -54px;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: clamp(300px, 39vw, 390px);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.hero-stage .wave-field svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -757,6 +762,11 @@ h2 {
     transform: none;
   }
 
+  .hero-stage .wave-field {
+    bottom: -40px;
+    height: clamp(240px, 32vw, 300px);
+  }
+
   .services {
     margin-top: 40px;
   }
@@ -889,6 +899,11 @@ h2 {
   .hero-art {
     width: 100%;
     margin-top: 34px;
+  }
+
+  .hero-stage .wave-field {
+    bottom: -30px;
+    height: 230px;
   }
 
   .services {
