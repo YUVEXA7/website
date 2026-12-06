@@ -6,6 +6,7 @@ import {
   SparkleIcon,
 } from './components/Icons'
 import { CareerGuidanceSection } from './components/CareerGuidanceSection'
+import { CoursesSection } from './components/CoursesSection'
 import { PageBackground } from './components/PageBackground'
 import { SiteHeader } from './components/SiteHeader'
 import { VisionSection } from './components/VisionSection'
@@ -101,6 +102,8 @@ function App() {
         <VisionSection />
 
         <CareerGuidanceSection />
+
+        <CoursesSection />
 
         <div className="page-closing">
           <p>Your next chapter starts here.</p>
