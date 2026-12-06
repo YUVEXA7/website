@@ -1,23 +1,12 @@
-import { useState } from 'react'
 import {
   AiIcon,
   ArrowRight,
-  ChevronDown,
   CodeIcon,
   LayersIcon,
-  MenuIcon,
   SparkleIcon,
 } from './components/Icons'
 import { LogoLockup } from './components/BrandLogo'
 import heroArtwork from './assets/hero-artwork.png'
-
-const navItems = [
-  { label: 'Home', href: '#top', active: true },
-  { label: 'Solutions', href: '#services', dropdown: true },
-  { label: 'Products', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-]
 
 const services = [
   {
@@ -37,25 +26,12 @@ const services = [
   },
 ]
 
-function Header({ menuOpen, setMenuOpen }) {
+function Header() {
   return (
     <header className="site-header shell">
       <a className="brand" href="#top" aria-label="Yuvexa home">
         <LogoLockup className="brand__logo" />
       </a>
-
-      <nav className="primary-nav" aria-label="Primary navigation">
-        {navItems.map((item) => (
-          <a
-            key={item.label}
-            className={`primary-nav__link${item.active ? ' is-active' : ''}`}
-            href={item.href}
-          >
-            {item.label}
-            {item.dropdown && <ChevronDown className="primary-nav__chevron" />}
-          </a>
-        ))}
-      </nav>
 
       <div className="header-actions">
         <a className="button button--outline button--contact" href="#contact">
@@ -63,34 +39,6 @@ function Header({ menuOpen, setMenuOpen }) {
         </a>
         <a className="button button--dark button--header" href="#contact">
           Let&apos;s Talk
-          <ArrowRight className="button__arrow" />
-        </a>
-        <button
-          className="menu-button"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <MenuIcon open={menuOpen} />
-        </button>
-      </div>
-
-      <div
-        id="mobile-navigation"
-        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
-      >
-        <nav aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>
-              {item.label}
-              {item.dropdown && <ChevronDown className="primary-nav__chevron" />}
-            </a>
-          ))}
-        </nav>
-        <a className="button button--dark mobile-nav__contact" href="#contact" onClick={() => setMenuOpen(false)}>
-          Contact Us
           <ArrowRight className="button__arrow" />
         </a>
       </div>
@@ -107,8 +55,6 @@ function HeroArt() {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
   return (
     <div className="page" id="top">
       <div className="atmosphere" aria-hidden="true">
@@ -151,7 +97,7 @@ function App() {
         </svg>
       </div>
 
-      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <Header />
 
       <main className="shell">
         <section className="hero" aria-labelledby="hero-title">
