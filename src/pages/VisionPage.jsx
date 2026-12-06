@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { PageBackground } from '../components/PageBackground'
 import { SiteHeader } from '../components/SiteHeader'
@@ -64,6 +65,15 @@ function VisionVisual() {
 }
 
 export function VisionPage() {
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'Our Vision — Yuvexa'
+
+    return () => {
+      document.title = previousTitle
+    }
+  }, [])
+
   return (
     <div className="page vision-page" id="top">
       <PageBackground />
