@@ -71,8 +71,6 @@ h2 {
 }
 
 .shell {
-  position: relative;
-  z-index: 5;
   width: min(1344px, calc(100% - clamp(48px, 12.5vw, 192px)));
   margin-inline: auto;
 }
@@ -82,7 +80,7 @@ h2 {
 .atmosphere {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -2;
   overflow: hidden;
   pointer-events: none;
 }
@@ -125,7 +123,7 @@ h2 {
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1;
+  z-index: -1;
   height: clamp(330px, 42vh, 440px);
   pointer-events: none;
 }
@@ -139,11 +137,12 @@ h2 {
 /* ---------- Header ---------- */
 
 .site-header {
+  position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
   height: 80px;
   padding-top: 28px;
-  z-index: 20;
 }
 
 .brand {
@@ -459,7 +458,6 @@ h2 {
 
 .hero-art {
   position: relative;
-  z-index: 4;
   width: 100%;
   aspect-ratio: 1 / 1;
   margin-top: -24px;
@@ -475,13 +473,14 @@ h2 {
   max-width: none;
   height: auto;
   user-select: none;
+  mix-blend-mode: multiply;
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0, #000 3.2%, #000 96.8%, transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 3.2%, #000 96.8%, transparent 100%);
+    linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 5%, #000 78%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 0, #000 3.2%, #000 96.8%, transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 3.2%, #000 96.8%, transparent 100%);
+    linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 5%, #000 78%, transparent 100%);
   mask-composite: intersect;
 }
 
