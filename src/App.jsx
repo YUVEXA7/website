@@ -5,6 +5,7 @@ import {
   LayersIcon,
   SparkleIcon,
 } from './components/Icons'
+import { CareerGuidanceSection } from './components/CareerGuidanceSection'
 import { PageBackground } from './components/PageBackground'
 import { SiteHeader } from './components/SiteHeader'
 import { VisionSection } from './components/VisionSection'
@@ -98,6 +99,16 @@ function App() {
         </div>
 
         <VisionSection />
+
+        <CareerGuidanceSection />
+
+        <div className="page-closing">
+          <p>Your next chapter starts here.</p>
+          <a className="button button--dark page-closing__button" href="#contact">
+            Get started
+            <ArrowRight className="button__arrow" />
+          </a>
+        </div>
       </main>
     </div>
   )

@@ -1,0 +1,212 @@
+/* ---------- Career guidance ---------- */
+
+.career-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(48px, 6vw, 100px);
+  align-items: start;
+  padding-top: clamp(64px, 8vw, 104px);
+  border-top: 1px solid rgba(77, 50, 27, 0.17);
+  scroll-margin-top: 110px;
+}
+
+.career-intro {
+  position: sticky;
+  top: 96px;
+}
+
+.career-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #9a6a44;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.career-kicker::before {
+  width: 42px;
+  height: 1px;
+  content: '';
+  background: #c29d78;
+}
+
+.career-title {
+  margin-top: 26px;
+  color: #2a1608;
+  font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
+  font-size: clamp(2.6rem, 3.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.01;
+  letter-spacing: -0.052em;
+}
+
+.career-title span,
+.career-title em {
+  display: block;
+}
+
+.career-title em {
+  color: #6b4a2f;
+  font-style: normal;
+  font-weight: 260;
+  letter-spacing: -0.058em;
+}
+
+.career-description {
+  max-width: 430px;
+  margin-top: 24px;
+  color: #63503e;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  font-weight: 450;
+  line-height: 1.6;
+  letter-spacing: -0.017em;
+}
+
+.career-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+  padding-bottom: 4px;
+  color: #3a2412;
+  border-bottom: 1px solid rgba(58, 36, 18, 0.35);
+  font-size: 0.97rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.career-link svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 180ms ease;
+}
+
+.career-link:hover {
+  color: #1f1206;
+  border-color: #1f1206;
+}
+
+.career-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Steps ---------- */
+
+.career-steps {
+  display: grid;
+}
+
+.career-step {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 16px;
+  padding: 26px 0 30px;
+  border-top: 1px solid rgba(77, 50, 27, 0.2);
+}
+
+.career-step:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.career-step__number {
+  padding-top: 5px;
+  color: #a06a44;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.career-step h3 {
+  margin: 0;
+  color: #2e1b0b;
+  font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
+  font-size: clamp(1.3rem, 1.65vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+}
+
+.career-step p {
+  max-width: 540px;
+  margin-top: 9px;
+  color: #6b5743;
+  font-size: 15.5px;
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .career-section {
+    gap: 56px;
+  }
+
+  .career-title {
+    font-size: clamp(2.4rem, 4vw, 3.1rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .career-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 62px;
+  }
+
+  .career-intro {
+    position: static;
+    top: auto;
+  }
+
+  .career-title {
+    font-size: clamp(2.6rem, 8vw, 3.4rem);
+  }
+
+  .career-description {
+    max-width: 600px;
+  }
+
+  .career-steps {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .career-section {
+    padding-top: 52px;
+  }
+
+  .career-title {
+    font-size: clamp(2.5rem, 10.5vw, 3.2rem);
+  }
+
+  .career-description {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .career-link {
+    margin-top: 22px;
+  }
+
+  .career-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 22px 0 24px;
+  }
+
+  .career-step h3 {
+    font-size: 1.3rem;
+  }
+
+  .career-step p {
+    font-size: 15px;
+  }
+}

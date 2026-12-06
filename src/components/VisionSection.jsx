@@ -105,13 +105,6 @@ export function VisionSection() {
         </div>
       </div>
 
-      <div className="vision-closing">
-        <p>Your next chapter starts here.</p>
-        <a className="button button--dark vision-closing__button" href="#contact">
-          Get started
-          <ArrowRight className="button__arrow" />
-        </a>
-      </div>
     </section>
   )
 }
