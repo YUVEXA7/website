@@ -50,8 +50,8 @@ function HeroArt() {
 }
 
 function App() {
-  const heroRef = useRef(null)
-  const intro = useHeroIntro(heroRef)
+  const revealRef = useRef(null)
+  const intro = useHeroIntro(revealRef)
 
   useEffect(() => {
     if (!window.location.hash || window.location.hash.length < 2) return undefined
@@ -87,14 +87,15 @@ function App() {
       >
         <PageBackground />
         <HeroIntro active={intro.active} stage={intro.stage} onSkip={intro.finish} />
-        <SiteHeader inert={intro.active} />
 
         <main className="shell" inert={intro.active}>
-          <div className="hero-stage">
-            <WaveField />
+          <div className="intro-reveal" ref={revealRef}>
+            <SiteHeader inert={intro.active} />
 
-            <div className="hero-reveal">
-              <section className="hero" ref={heroRef} aria-labelledby="hero-title">
+            <div className="hero-stage">
+              <WaveField />
+
+              <section className="hero" aria-labelledby="hero-title">
                 <div className="hero-copy">
                   <div className="eyebrow-pill">
                     <SparkleIcon className="eyebrow-pill__icon" />
@@ -126,23 +127,23 @@ function App() {
 
                 <HeroArt />
               </section>
-            </div>
 
-            <section className="services" id="services" aria-label="What we do">
-              <div className="services__grid">
-                {services.map(({ title, description, Icon }) => (
-                  <article className="service" key={title}>
-                    <div className="service__icon">
-                      <Icon className="service__icon-glyph" />
-                    </div>
-                    <div className="service__copy">
-                      <h2>{title}</h2>
-                      <p>{description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
+              <section className="services" id="services" aria-label="What we do">
+                <div className="services__grid">
+                  {services.map(({ title, description, Icon }) => (
+                    <article className="service" key={title}>
+                      <div className="service__icon">
+                        <Icon className="service__icon-glyph" />
+                      </div>
+                      <div className="service__copy">
+                        <h2>{title}</h2>
+                        <p>{description}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            </div>
           </div>
 
           <VisionSection />

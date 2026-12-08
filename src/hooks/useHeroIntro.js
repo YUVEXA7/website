@@ -20,7 +20,7 @@ function canPlayIntro() {
   return true
 }
 
-export function useHeroIntro(heroRef) {
+export function useHeroIntro(revealRef) {
   const [stage, setStage] = useState(() => (canPlayIntro() ? 'logo' : 'off'))
   const [pageStyle, setPageStyle] = useState(null)
   const [ready, setReady] = useState(false)
@@ -29,18 +29,18 @@ export function useHeroIntro(heroRef) {
   const measure = useCallback(() => {
     if (!active) return
 
-    const hero = heroRef.current
-    if (!hero) return
+    const reveal = revealRef.current
+    if (!reveal) return
 
-    const width = hero.offsetWidth
-    const height = hero.offsetHeight
+    const width = reveal.offsetWidth
+    const height = reveal.offsetHeight
     if (!width || !height) return
 
     // Walk the layout offset chain instead of using getBoundingClientRect:
-    // during the intro the hero sits inside the scaled reveal, so its client
-    // rect no longer describes its real, untransformed position.
+    // during the intro the opening page sits inside the scaled reveal, so its
+    // client rect no longer describes its real, untransformed position.
     let top = 0
-    let node = hero
+    let node = reveal
     while (node) {
       top += node.offsetTop
       node = node.offsetParent
@@ -51,11 +51,11 @@ export function useHeroIntro(heroRef) {
     const viewportHeight = window.innerHeight
     const targetWidth =
       viewportWidth >= 1024
-        ? Math.min(480, viewportWidth * 0.33)
+        ? Math.min(520, viewportWidth * 0.35)
         : viewportWidth >= 640
-          ? Math.min(360, viewportWidth * 0.44)
-          : Math.min(242, viewportWidth * 0.63)
-    const maxHeight = viewportHeight * 0.64
+          ? Math.min(400, viewportWidth * 0.48)
+          : Math.min(260, viewportWidth * 0.68)
+    const maxHeight = viewportHeight * 0.72
 
     const scale = Math.min(targetWidth / width, maxHeight / height, 0.72)
     const shift = viewportHeight / 2 - centerY
@@ -65,7 +65,7 @@ export function useHeroIntro(heroRef) {
       '--intro-shift': `${shift.toFixed(1)}px`,
     })
     setReady(true)
-  }, [active, heroRef])
+  }, [active, revealRef])
 
   useLayoutEffect(() => {
     if (!active) return undefined
