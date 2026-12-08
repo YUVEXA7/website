@@ -1,7 +1,7 @@
 import { BrandMark, LogoLockup } from './BrandLogo'
 import './HeroIntro.css'
 
-export function HeroIntro({ active, stage, onSkip }) {
+export function HeroIntro({ active }) {
   if (!active) return null
 
   return (
@@ -18,15 +18,6 @@ export function HeroIntro({ active, stage, onSkip }) {
           </p>
         </div>
       </div>
-
-      <button
-        className="intro-skip"
-        type="button"
-        onClick={onSkip}
-        tabIndex={stage === 'slide' ? -1 : 0}
-      >
-        Skip intro
-      </button>
     </>
   )
 }

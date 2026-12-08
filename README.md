@@ -30,6 +30,6 @@ npm run preview
 - `src/index.css` — layout, typography, and responsive styles
 - `src/components/BrandLogo.jsx` — traced Yuvexa logo artwork
 - `src/components/HeroIntro.jsx` — logo intro and bottom-up page reveal
-- `src/hooks/useHeroIntro.js` — intro timing, scroll lock, and reduced-motion handling
+- `src/hooks/useHeroIntro.js` — intro timing, scrollbar-safe scroll lock, and reduced-motion handling
 - `src/components/Icons.jsx` — UI and service icons
 - `src/assets/hero-artwork.webp` — hero tile artwork

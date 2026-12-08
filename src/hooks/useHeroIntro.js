@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 
 const stageDurations = {
   logo: 1150,
@@ -34,15 +34,19 @@ export function useHeroIntro() {
 
   const finish = useCallback(() => setStage('off'), [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) return undefined
 
     const root = document.documentElement
-    // Only reserve a scrollbar gutter when the platform actually lays one out.
-    // Overlay scrollbars need no gutter, and forcing one would narrow the page.
-    const hasLayoutScrollbar = window.innerWidth - root.clientWidth > 0
+    // Hiding the scrollbar widens the viewport. Pad the page by the exact
+    // scrollbar width so the content stays put when the bar returns, and paint
+    // the intro across the full width instead of leaving a gutter at the edge.
+    const scrollbarWidth = window.innerWidth - root.clientWidth
     root.classList.add('intro-lock')
-    if (hasLayoutScrollbar) root.classList.add('intro-lock--gutter')
+    if (scrollbarWidth > 0) {
+      root.style.setProperty('--intro-scrollbar-width', `${scrollbarWidth}px`)
+      root.classList.add('intro-lock--gutter')
+    }
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') finish()
@@ -56,14 +60,13 @@ export function useHeroIntro() {
 
     return () => {
       root.classList.remove('intro-lock', 'intro-lock--gutter')
+      root.style.removeProperty('--intro-scrollbar-width')
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [active, finish])
 
   return {
     active,
-    stage,
-    finish,
     className: active ? `is-intro intro-stage-${stage}` : '',
   }
 }

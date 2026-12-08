@@ -80,7 +80,7 @@ function App() {
   return (
     <>
       <div className={['page', intro.className].filter(Boolean).join(' ')} id="top">
-        <HeroIntro active={intro.active} stage={intro.stage} onSkip={intro.finish} />
+        <HeroIntro active={intro.active} />
 
         <div className="page-shift">
           <PageBackground />
