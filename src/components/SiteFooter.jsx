@@ -4,9 +4,9 @@ import './SiteFooter.css'
 
 const year = new Date().getFullYear()
 
-export function SiteFooter() {
+export function SiteFooter({ inert = false }) {
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer" id="contact" inert={inert}>
       <BrandMark className="site-footer__mark" />
 
       <div className="shell site-footer__inner">

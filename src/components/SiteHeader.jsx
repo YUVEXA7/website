@@ -1,9 +1,9 @@
 import { ArrowRight } from './Icons'
 import { LogoLockup } from './BrandLogo'
 
-export function SiteHeader() {
+export function SiteHeader({ inert = false }) {
   return (
-    <header className="site-header shell">
+    <header className="site-header shell" inert={inert}>
       <a className="brand" href="#top" aria-label="Yuvexa home">
         <LogoLockup className="brand__logo" />
       </a>
