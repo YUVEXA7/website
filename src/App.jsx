@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import {
   ArrowRight,
   BriefcaseIcon,
@@ -50,8 +50,7 @@ function HeroArt() {
 }
 
 function App() {
-  const revealRef = useRef(null)
-  const intro = useHeroIntro(revealRef)
+  const intro = useHeroIntro()
 
   useEffect(() => {
     if (!window.location.hash || window.location.hash.length < 2) return undefined
@@ -80,18 +79,14 @@ function App() {
 
   return (
     <>
-      <div
-        className={['page', intro.className].filter(Boolean).join(' ')}
-        id="top"
-        style={intro.pageStyle ?? undefined}
-      >
-        <PageBackground />
+      <div className={['page', intro.className].filter(Boolean).join(' ')} id="top">
         <HeroIntro active={intro.active} stage={intro.stage} onSkip={intro.finish} />
 
-        <main className="shell" inert={intro.active}>
-          <div className="intro-reveal" ref={revealRef}>
-            <SiteHeader inert={intro.active} />
+        <div className="page-shift">
+          <PageBackground />
+          <SiteHeader inert={intro.active} />
 
+          <main className="shell" inert={intro.active}>
             <div className="hero-stage">
               <WaveField />
 
@@ -144,22 +139,22 @@ function App() {
                 </div>
               </section>
             </div>
-          </div>
 
-          <VisionSection />
+            <VisionSection />
 
-          <CareerGuidanceSection />
+            <CareerGuidanceSection />
 
-          <CoursesSection />
+            <CoursesSection />
 
-          <div className="page-closing">
-            <p>Your next chapter starts here.</p>
-            <a className="button button--dark page-closing__button" href="#contact">
-              Get started
-              <ArrowRight className="button__arrow" />
-            </a>
-          </div>
-        </main>
+            <div className="page-closing">
+              <p>Your next chapter starts here.</p>
+              <a className="button button--dark page-closing__button" href="#contact">
+                Get started
+                <ArrowRight className="button__arrow" />
+              </a>
+            </div>
+          </main>
+        </div>
       </div>
 
       <SiteFooter inert={intro.active} />

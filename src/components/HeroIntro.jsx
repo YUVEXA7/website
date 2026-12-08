@@ -23,7 +23,7 @@ export function HeroIntro({ active, stage, onSkip }) {
         className="intro-skip"
         type="button"
         onClick={onSkip}
-        tabIndex={stage === 'expand' ? -1 : 0}
+        tabIndex={stage === 'slide' ? -1 : 0}
       >
         Skip intro
       </button>

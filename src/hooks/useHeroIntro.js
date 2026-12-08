@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 const stageDurations = {
-  logo: 1100,
-  frame: 700,
-  expand: 1100,
+  logo: 1150,
+  slide: 1250,
 }
 
 const nextStage = {
-  logo: 'frame',
-  frame: 'expand',
-  expand: 'off',
+  logo: 'slide',
+  slide: 'off',
 }
 
 function canPlayIntro() {
@@ -20,72 +18,9 @@ function canPlayIntro() {
   return true
 }
 
-export function useHeroIntro(revealRef) {
+export function useHeroIntro() {
   const [stage, setStage] = useState(() => (canPlayIntro() ? 'logo' : 'off'))
-  const [pageStyle, setPageStyle] = useState(null)
-  const [ready, setReady] = useState(false)
   const active = stage !== 'off'
-
-  const measure = useCallback(() => {
-    if (!active) return
-
-    const reveal = revealRef.current
-    if (!reveal) return
-
-    const width = reveal.offsetWidth
-    const height = reveal.offsetHeight
-    if (!width || !height) return
-
-    // Walk the layout offset chain instead of using getBoundingClientRect:
-    // during the intro the opening page sits inside the scaled reveal, so its
-    // client rect no longer describes its real, untransformed position.
-    let top = 0
-    let node = reveal
-    while (node) {
-      top += node.offsetTop
-      node = node.offsetParent
-    }
-    const centerY = top + height / 2 - window.scrollY
-
-    const viewportWidth = window.innerWidth
-    const viewportHeight = window.innerHeight
-    const targetWidth =
-      viewportWidth >= 1024
-        ? Math.min(520, viewportWidth * 0.35)
-        : viewportWidth >= 640
-          ? Math.min(400, viewportWidth * 0.48)
-          : Math.min(260, viewportWidth * 0.68)
-    const maxHeight = viewportHeight * 0.72
-
-    const scale = Math.min(targetWidth / width, maxHeight / height, 0.72)
-    const shift = viewportHeight / 2 - centerY
-
-    setPageStyle({
-      '--intro-scale': scale.toFixed(4),
-      '--intro-shift': `${shift.toFixed(1)}px`,
-    })
-    setReady(true)
-  }, [active, revealRef])
-
-  useLayoutEffect(() => {
-    if (!active) return undefined
-
-    measure()
-    const onResize = () => measure()
-    window.addEventListener('resize', onResize)
-
-    let cancelled = false
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) measure()
-      })
-    }
-
-    return () => {
-      cancelled = true
-      window.removeEventListener('resize', onResize)
-    }
-  }, [active, measure])
 
   useEffect(() => {
     if (!active) return undefined
@@ -128,9 +63,7 @@ export function useHeroIntro(revealRef) {
   return {
     active,
     stage,
-    ready,
-    pageStyle,
     finish,
-    className: active && ready ? `is-intro intro-stage-${stage}` : '',
+    className: active ? `is-intro intro-stage-${stage}` : '',
   }
 }
