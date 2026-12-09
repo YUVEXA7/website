@@ -462,15 +462,120 @@ h2 {
 
 /* ---------- Hero artwork ---------- */
 
+/* Animatable motion variables. Every transform lives on the artwork itself:
+   a transformed or perspective ancestor would isolate the multiply blend and
+   wash the tile white, so these variables are the only thing ancestors carry. */
+@property --art-rx {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --art-ry {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --art-sx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --art-sy {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --art-lx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --art-ly {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --art-light {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --art-settle {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .hero-art {
+  --art-rx: 0deg;
+  --art-ry: 0deg;
+  --art-sx: 0px;
+  --art-sy: 0px;
+  --art-lx: 0px;
+  --art-ly: 0px;
+  --art-light: 0;
+  --art-float-amp: 7px;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   margin-top: -24px;
+  touch-action: pan-y;
+  transition:
+    --art-rx 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-ry 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-sx 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-sy 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-lx 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-ly 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    --art-light 450ms ease;
+}
+
+/* While the pointer is over the artwork, track it closely; on leave the
+   longer spring above eases everything back to rest. */
+.hero-art.is-tilting {
+  transition-duration: 170ms;
+  transition-timing-function: ease-out;
+}
+
+/* Warm light pooled behind the tile, breathing very slowly. */
+.hero-art::before {
+  position: absolute;
+  inset: 6% -2% 2% 4%;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 181, 116, 0.4),
+    rgba(232, 181, 116, 0) 72%
+  );
+  filter: blur(18px);
+  opacity: 0.6;
   pointer-events: none;
+  animation: hero-art-glow 7.5s ease-in-out infinite;
+}
+
+@keyframes hero-art-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
 }
 
 .hero-art__image {
+  --art-settle: 0;
   position: absolute;
   top: -3.46%;
   left: -6.13%;
@@ -478,8 +583,10 @@ h2 {
   width: 113.72%;
   max-width: none;
   height: auto;
+  opacity: 1;
   user-select: none;
   mix-blend-mode: multiply;
+  transform-origin: 50% 47%;
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%),
     linear-gradient(180deg, transparent 0, #000 5%, #000 78%, transparent 100%);
@@ -488,6 +595,81 @@ h2 {
     linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%),
     linear-gradient(180deg, transparent 0, #000 5%, #000 78%, transparent 100%);
   mask-composite: intersect;
+  transition:
+    --art-settle 850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    opacity 700ms ease 120ms;
+  animation: hero-art-float 9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.hero-art[data-inview='true'] .hero-art__image {
+  animation-play-state: running;
+}
+
+/* After the page lifts in, the artwork settles last: a small rise from a
+   slight scale, fading in as it lands. */
+.page.is-intro .hero-art__image {
+  --art-settle: 1;
+  opacity: 0;
+}
+
+.page.intro-stage-slide .hero-art__image {
+  --art-settle: 0;
+  opacity: 1;
+}
+
+@keyframes hero-art-float {
+  0%,
+  100% {
+    transform:
+      translate3d(
+        var(--art-sx, 0px),
+        calc(var(--art-sy, 0px) + var(--art-settle, 0) * 18px),
+        0
+      )
+      perspective(1100px)
+      rotateX(calc(var(--art-rx, 0deg) - var(--art-settle, 0) * 4deg))
+      rotateY(calc(var(--art-ry, 0deg) + var(--art-settle, 0) * 5deg))
+      scale(calc(1 + var(--art-settle, 0) * 0.035));
+  }
+
+  50% {
+    transform:
+      translate3d(
+        var(--art-sx, 0px),
+        calc(
+          var(--art-sy, 0px) + var(--art-settle, 0) * 18px - var(--art-float-amp, 7px)
+        ),
+        0
+      )
+      perspective(1100px)
+      rotateX(calc(var(--art-rx, 0deg) - var(--art-settle, 0) * 4deg))
+      rotateY(calc(var(--art-ry, 0deg) + var(--art-settle, 0) * 5deg))
+      scale(calc(1 + var(--art-settle, 0) * 0.035));
+  }
+}
+
+/* Warm highlight that follows the pointer across the tile. */
+.hero-art__light {
+  position: absolute;
+  top: -3.46%;
+  left: -6.13%;
+  width: 113.72%;
+  aspect-ratio: 1452 / 1292;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(255, 240, 214, 0.9),
+    rgba(255, 240, 214, 0) 72%
+  );
+  mix-blend-mode: soft-light;
+  opacity: var(--art-light, 0);
+  transform:
+    translate3d(var(--art-lx, 0px), var(--art-ly, 0px), 0)
+    perspective(1100px)
+    rotateX(var(--art-rx, 0deg))
+    rotateY(var(--art-ry, 0deg));
+  transform-origin: 50% 47%;
+  pointer-events: none;
 }
 
 /* ---------- Services ---------- */
@@ -929,6 +1111,7 @@ h2 {
   }
 
   .hero-art {
+    --art-float-amp: 4px;
     width: 100%;
     margin-top: 34px;
   }

@@ -8,6 +8,7 @@ import {
 } from './components/Icons'
 import { CareerGuidanceSection } from './components/CareerGuidanceSection'
 import { CoursesSection } from './components/CoursesSection'
+import { HeroArt } from './components/HeroArt'
 import { HeroIntro } from './components/HeroIntro'
 import { PageBackground } from './components/PageBackground'
 import { SiteFooter } from './components/SiteFooter'
@@ -15,7 +16,6 @@ import { SiteHeader } from './components/SiteHeader'
 import { VisionSection } from './components/VisionSection'
 import { WaveField } from './components/WaveField'
 import { useHeroIntro } from './hooks/useHeroIntro'
-import heroArtwork from './assets/hero-artwork.webp'
 
 const services = [
   {
@@ -34,20 +34,6 @@ const services = [
     Icon: BriefcaseIcon,
   },
 ]
-
-function HeroArt() {
-  return (
-    <div className="hero-art">
-      <img
-        className="hero-art__image"
-        src={heroArtwork}
-        alt=""
-        draggable="false"
-        fetchPriority="high"
-      />
-    </div>
-  )
-}
 
 function App() {
   const intro = useHeroIntro()
