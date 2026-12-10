@@ -711,27 +711,31 @@ h2 {
 }
 
 .hero-art__y-stroke--left {
-  stroke-width: 84;
+  stroke-width: 94;
   animation-duration: 550ms;
   animation-delay: 150ms;
 }
 
 .hero-art__y-stroke--main {
-  stroke-width: 68;
+  stroke-width: 80;
   animation-duration: 900ms;
   animation-delay: 450ms;
 }
 
-/* The exact logo mark, faded in over the written strokes once they finish
-   so the settled glyph matches the brand artwork precisely. */
-.hero-art__y-mark {
+.hero-art__y-head {
+  fill: #432b1a;
+  stroke: #432b1a;
+  stroke-width: 10;
+  stroke-linejoin: round;
   opacity: 0;
-  animation: hero-art-mark 450ms ease-out 1250ms both;
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: hero-art-head 320ms ease-out 1180ms both;
 }
 
 /* Hold the writing until the whole intro has finished and the page landed. */
 .page.is-intro .hero-art__y-stroke,
-.page.is-intro .hero-art__y-mark {
+.page.is-intro .hero-art__y-head {
   animation-play-state: paused;
 }
 
@@ -745,13 +749,15 @@ h2 {
   }
 }
 
-@keyframes hero-art-mark {
+@keyframes hero-art-head {
   from {
     opacity: 0;
+    transform: scale(0.55) rotate(-10deg);
   }
 
   to {
     opacity: 1;
+    transform: scale(1) rotate(0deg);
   }
 }
 
@@ -1297,7 +1303,7 @@ h2 {
     animation: none !important;
   }
 
-  .hero-art__y-mark {
+  .hero-art__y-head {
     opacity: 1 !important;
     animation: none !important;
   }
