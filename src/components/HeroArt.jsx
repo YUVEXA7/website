@@ -89,11 +89,30 @@ export function HeroArt() {
       />
       <div className="hero-art__y">
         <svg className="hero-art__y-svg" viewBox="0 0 1452 1292" focusable="false">
-          <path
-            className="hero-art__y-stroke hero-art__y-stroke--left"
-            pathLength={100}
-            d="M539 526 L609 649"
-          />
+          <defs>
+            <mask
+              id="hero-y-branch-reveal"
+              maskUnits="userSpaceOnUse"
+              maskContentUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="240"
+              height="300"
+            >
+              <path
+                className="hero-art__y-branch-reveal"
+                pathLength={100}
+                d="M60 67 L205 253"
+              />
+            </mask>
+          </defs>
+          <g transform="matrix(0.848286 0.034812 -0.034812 0.848286 477.354876 459.449989)">
+            <path
+              className="hero-art__y-branch"
+              mask="url(#hero-y-branch-reveal)"
+              d="M140.39,233.75 C122.26,215.46 87.64,179.43 63.46,153.67 C26.77,114.58 18.89,105.68 15.83,99.84 C11.62,91.83 9.45,81.35 10.37,73.53 C11.76,61.65 17.89,49.88 26.89,41.79 C33.67,35.69 40.81,32.27 50.88,30.28 C58.33,28.82 59.67,28.82 67.19,30.30 C83.41,33.49 83.66,33.69 127.79,78.32 C209.70,161.16 217.33,168.95 219.14,171.69 C220.31,173.48 220.99,176.32 220.99,179.51 C221.00,183.99 220.25,185.71 213.81,196.01 C206.04,208.43 188.86,239.06 180.00,256.28 C176.97,262.16 174.24,266.98 173.93,266.99 C173.62,266.99 158.52,252.04 140.39,233.75 Z"
+            />
+          </g>
           <path
             className="hero-art__y-stroke hero-art__y-stroke--main"
             pathLength={100}
