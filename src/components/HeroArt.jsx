@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { BRAND_MARK_PATH } from './BrandLogo'
 import heroArtwork from '../assets/hero-artwork.webp'
 
 function clamp(value, min, max) {
@@ -100,8 +101,10 @@ export function HeroArt() {
             d="M641 862 L644 850 L647 832 L649 814 L652 796 L655 778 L659 760 L664 742 L672 724 L681 706 L691 688 L703 670 L717 652 L732 634 L752 613 L770 595 L788 577 L806 559 L824 541 L840 522"
           />
           <path
-            className="hero-art__y-head"
-            d="M940 450 L741 495 L889 621 Z"
+            className="hero-art__y-mark"
+            transform="matrix(0.8912 0.1253 -0.1253 0.8912 485.13 405.919)"
+            fill="#432b1a"
+            d={BRAND_MARK_PATH}
           />
         </svg>
       </div>
