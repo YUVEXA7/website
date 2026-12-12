@@ -8,6 +8,7 @@ skills, build real projects, and get placement support.
 - React 19
 - Vite
 - Plain CSS
+- GSAP + Framer Motion (animation)
 - DM Sans + Manrope (variable)
 
 ## Development
