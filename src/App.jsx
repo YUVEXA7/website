@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import {
   ArrowRight,
   BriefcaseIcon,
@@ -38,29 +38,19 @@ const services = [
 function App() {
   const intro = useHeroIntro()
 
-  useEffect(() => {
-    if (!window.location.hash || window.location.hash.length < 2) return undefined
-
-    let id
-    try {
-      id = decodeURIComponent(window.location.hash.slice(1))
-    } catch {
-      return undefined
+  // A fresh load always restarts at the top, with the intro. The last in-page
+  // #section stays in the URL after a CTA click, but honoring it on reload
+  // would skip the intro and drop visitors straight into the footer.
+  useLayoutEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(
+        window.history.state,
+        '',
+        window.location.pathname + window.location.search,
+      )
     }
 
-    // Client-side rendering means the browser's own fragment jump runs before
-    // the target section exists. Re-run it once React has mounted the page.
-    const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(id)
-      if (!target) return
-      const root = document.documentElement
-      const previousBehavior = root.style.scrollBehavior
-      root.style.scrollBehavior = 'auto'
-      target.scrollIntoView({ block: 'start' })
-      root.style.scrollBehavior = previousBehavior
-    })
-
-    return () => cancelAnimationFrame(frame)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
 
   return (

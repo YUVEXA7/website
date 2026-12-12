@@ -13,7 +13,6 @@ const nextStage = {
 function canPlayIntro() {
   if (typeof window === 'undefined') return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  if (window.location.hash) return false
   if (window.scrollY > 2) return false
   return true
 }
