@@ -7,6 +7,7 @@ const year = new Date().getFullYear()
 
 const homeLinks = [
   { label: 'All courses', href: '/courses' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Featured courses', href: '#courses' },
   { label: 'Career guidance', href: '#career' },
   { label: 'Our vision', href: '#vision' },
@@ -14,17 +15,33 @@ const homeLinks = [
 
 const coursesLinks = [
   { label: 'All courses', href: '#catalog' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Featured courses', href: '/#courses' },
   { label: 'Career guidance', href: '/#career' },
   { label: 'Our vision', href: '/#vision' },
 ]
 
+const blogLinks = [
+  { label: 'All courses', href: '/courses' },
+  { label: 'Featured courses', href: '/#courses' },
+  { label: 'Career guidance', href: '/#career' },
+  { label: 'Our vision', href: '/#vision' },
+  { label: 'Back to journal', href: '/blog' },
+]
+
 export function SiteFooter({
   inert = false,
   isHome = true,
+  variant,
   homeHref = isHome ? '#top' : '/',
 }) {
-  const exploreLinks = isHome ? homeLinks : coursesLinks
+  const resolvedVariant = variant ?? (isHome ? 'home' : 'courses')
+  const exploreLinks =
+    resolvedVariant === 'blog'
+      ? blogLinks
+      : resolvedVariant === 'courses'
+        ? coursesLinks
+        : homeLinks
 
   return (
     <footer className="site-footer" id="contact" inert={inert}>

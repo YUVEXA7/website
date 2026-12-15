@@ -1076,6 +1076,11 @@ h2 {
     padding-top: 22px;
   }
 
+  .primary-nav {
+    gap: 22px;
+    margin-right: 22px;
+  }
+
   .hero {
     display: flex;
     flex-direction: column;
@@ -1169,17 +1174,18 @@ h2 {
   }
 
   .brand__logo {
-    width: 156px;
+    width: 148px;
     height: auto;
     transform: none;
   }
 
   .primary-nav {
-    margin-right: 12px;
+    gap: 14px;
+    margin-right: 18px;
   }
 
   .primary-nav__link {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .header-actions {
@@ -1187,15 +1193,15 @@ h2 {
   }
 
   .button--header {
-    height: 43px;
-    padding-inline: 18px;
-    font-size: 15px;
+    height: 42px;
+    padding-inline: 12px;
+    font-size: 14.5px;
   }
 
   .button--header .button__arrow {
-    width: 16px;
-    height: 16px;
-    margin-left: 7px;
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
   }
 
   .menu-button {
@@ -1311,20 +1317,28 @@ h2 {
 
 @media (max-width: 420px) {
   .button--header {
-    padding-inline: 15px;
+    padding-inline: 9px;
+    font-size: 13.5px;
+  }
+
+  .button--header .button__arrow {
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
   }
 
   .brand__logo {
-    width: 138px;
+    width: 118px;
     height: auto;
   }
 
   .primary-nav {
-    margin-right: 10px;
+    gap: 11px;
+    margin-right: 14px;
   }
 
   .primary-nav__link {
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
 
   .hero-title {
@@ -1350,26 +1364,25 @@ h2 {
 
 @media (max-width: 360px) {
   .brand__logo {
-    width: 114px;
+    width: 98px;
   }
 
   .primary-nav {
-    margin-right: 8px;
+    gap: 9px;
+    margin-right: 10px;
   }
 
   .primary-nav__link {
-    font-size: 13.5px;
+    font-size: 13px;
   }
 
   .button--header {
-    padding-inline: 8px;
-    font-size: 14px;
+    padding-inline: 10px;
+    font-size: 13px;
   }
 
   .button--header .button__arrow {
-    width: 14px;
-    height: 14px;
-    margin-left: 4px;
+    display: none;
   }
 }
 

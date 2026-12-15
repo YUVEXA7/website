@@ -9,6 +9,12 @@ export function SiteHeader({
 }) {
   const location = useLocation()
   const isCourses = location.pathname === '/courses'
+  const isBlog = location.pathname === '/blog' || location.pathname.startsWith('/blog/')
+
+  const navLinks = [
+    { href: '/courses', label: 'Courses', active: isCourses },
+    { href: '/blog', label: 'Blog', active: isBlog },
+  ]
 
   return (
     <header className="site-header shell" inert={inert}>
@@ -17,15 +23,18 @@ export function SiteHeader({
       </Link>
 
       <nav className="primary-nav" aria-label="Primary">
-        <Link
-          className={['primary-nav__link', isCourses ? 'is-active' : '']
-            .filter(Boolean)
-            .join(' ')}
-          href="/courses"
-          aria-current={isCourses ? 'page' : undefined}
-        >
-          Courses
-        </Link>
+        {navLinks.map((link) => (
+          <Link
+            className={['primary-nav__link', link.active ? 'is-active' : '']
+              .filter(Boolean)
+              .join(' ')}
+            href={link.href}
+            aria-current={link.active ? 'page' : undefined}
+            key={link.href}
+          >
+            {link.label}
+          </Link>
+        ))}
       </nav>
 
       <div className="header-actions">
