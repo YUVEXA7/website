@@ -82,101 +82,231 @@
   margin-left: 10px;
 }
 
-/* Catalog index card */
+/* Catalog index wall */
 
-.courses-index {
+.domain-index {
   position: relative;
   z-index: 1;
   width: 100%;
   min-width: 0;
-  padding: clamp(22px, 2.2vw, 30px);
-  border: 1px solid rgba(77, 50, 27, 0.16);
-  border-radius: 26px;
-  background: rgba(255, 251, 244, 0.68);
-  box-shadow: 0 24px 60px rgba(58, 35, 16, 0.07);
-  backdrop-filter: blur(8px);
+  padding-top: clamp(16px, 1.8vw, 24px);
+  border-top: 1px solid rgba(77, 50, 27, 0.34);
 }
 
-.courses-index__head {
+.domain-index::before {
+  position: absolute;
+  inset: 0 -6% -2%;
+  z-index: -1;
+  content: '';
+  background: linear-gradient(
+    180deg,
+    rgba(253, 248, 239, 0) 0%,
+    #fdf8ef 26%,
+    #fdf8ef 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.domain-index__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(77, 50, 27, 0.16);
+  gap: 20px;
+  padding-bottom: clamp(16px, 1.8vw, 24px);
 }
 
-.courses-index__label {
-  color: #9a6a44;
-  font-size: 11px;
+.domain-index__label {
+  padding-top: 7px;
+  color: #8f5f3b;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.domain-index__count {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: #2a1608;
+}
+
+.domain-index__count-num {
+  font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
+  font-size: clamp(2.4rem, 3vw, 3.15rem);
+  font-weight: 250;
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.domain-index__count-label {
+  color: #8f5f3b;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-.courses-index__count {
-  padding: 5px 10px;
-  color: #836247;
-  border: 1px solid rgba(77, 50, 27, 0.16);
-  border-radius: 999px;
-  background: rgba(253, 248, 239, 0.6);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.courses-index__list {
+.domain-index__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid rgba(77, 50, 27, 0.18);
+  border-bottom: 1px solid rgba(77, 50, 27, 0.18);
 }
 
-.courses-index__list li + li {
-  border-top: 1px solid rgba(77, 50, 27, 0.1);
+.domain-index__cell {
+  min-width: 0;
+  border-bottom: 1px solid rgba(77, 50, 27, 0.18);
 }
 
-.courses-index__list a {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 18px;
-  gap: 12px;
-  align-items: center;
-  padding: 13px 2px;
+.domain-index__cell:nth-child(odd) {
+  border-right: 1px solid rgba(77, 50, 27, 0.18);
+}
+
+.domain-index__cell:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.domain-index__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: clamp(120px, 11vw, 150px);
+  padding: clamp(13px, 1.3vw, 18px) clamp(14px, 1.5vw, 20px)
+    clamp(15px, 1.5vw, 20px);
   color: #33200f;
-  transition: color 180ms ease;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease;
 }
 
-.courses-index__number {
-  color: #a06a44;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+.domain-index__item:focus-visible {
+  outline: 2px solid #4a2a15;
+  outline-offset: -3px;
 }
 
-.courses-index__name {
+.domain-index__item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.domain-index__num {
+  color: #96613c;
   font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
-  font-size: clamp(0.98rem, 1.05vw, 1.08rem);
-  font-weight: 680;
-  line-height: 1.28;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.55rem, 1.8vw, 1.95rem);
+  font-weight: 250;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  transition: color 240ms ease;
 }
 
-.courses-index__arrow {
+.domain-index__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: inherit;
+  opacity: 0.4;
+  transition:
+    transform 240ms ease,
+    opacity 240ms ease;
+}
+
+.domain-index__arrow svg {
   width: 17px;
   height: 17px;
-  opacity: 0.46;
-  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.domain-index__title-group {
+  display: block;
+  min-width: 0;
+}
+
+.domain-index__name {
+  display: block;
+  font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.domain-index__badge {
+  display: block;
+  margin-top: 7px;
+  color: #8f5f3b;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 240ms ease;
+}
+
+.domain-index__hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  color: #8f5f3b;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.domain-index__hint span:last-child {
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 @media (hover: hover) {
-  .courses-index__list a:hover {
-    color: #1f1206;
+  .domain-index__item:hover {
+    color: #fff8ec;
+    background: #2f1b0c;
   }
 
-  .courses-index__list a:hover .courses-index__arrow {
-    opacity: 0.9;
-    transform: translateX(3px);
+  .domain-index__item:hover .domain-index__num {
+    color: #d8b795;
+  }
+
+  .domain-index__item:hover .domain-index__badge {
+    color: #c9ad8e;
+  }
+
+  .domain-index__item:hover .domain-index__arrow {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  .domain-index__item:hover:focus-visible {
+    outline-color: #fff8ec;
   }
 }
 
@@ -589,8 +719,12 @@
     min-width: 170px;
   }
 
-  .courses-index__name {
+  .domain-index__name {
     font-size: 0.98rem;
+  }
+
+  .domain-index__item {
+    min-height: 132px;
   }
 
   .catalog__head {
@@ -625,7 +759,7 @@
     max-width: 640px;
   }
 
-  .courses-index {
+  .domain-index {
     max-width: 640px;
   }
 
@@ -709,28 +843,41 @@
     font-size: 16px;
   }
 
-  .courses-index {
-    padding: 20px;
-    border-radius: 22px;
+  .domain-index {
+    max-width: none;
+    padding-top: 16px;
   }
 
-  .courses-index__head {
+  .domain-index__head {
     padding-bottom: 15px;
   }
 
-  .courses-index__list a {
-    grid-template-columns: 26px minmax(0, 1fr) 16px;
-    gap: 9px;
-    padding: 12px 0;
+  .domain-index__item {
+    gap: 18px;
+    min-height: 112px;
+    padding: 12px 13px 14px;
   }
 
-  .courses-index__name {
-    font-size: 14.5px;
+  .domain-index__name {
+    font-size: 14.2px;
   }
 
-  .courses-index__count {
-    font-size: 9.5px;
-    padding: 4px 8px;
+  .domain-index__badge {
+    margin-top: 5px;
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .domain-index__num {
+    font-size: 1.4rem;
+  }
+
+  .domain-index__count-num {
+    font-size: 2.35rem;
+  }
+
+  .domain-index__hint {
+    font-size: 9px;
   }
 
   .courses-hero__wave {
@@ -826,8 +973,17 @@
     font-size: clamp(2.22rem, 10.4vw, 2.8rem);
   }
 
-  .courses-index {
-    padding: 17px;
+  .domain-index__item {
+    min-height: 106px;
+    padding: 11px 12px 13px;
+  }
+
+  .domain-index__name {
+    font-size: 13.6px;
+  }
+
+  .domain-index__badge {
+    font-size: 8px;
   }
 
   .domain__title {

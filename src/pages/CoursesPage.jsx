@@ -47,23 +47,43 @@ export function CoursesPage() {
               </div>
             </div>
 
-            <aside className="courses-index" aria-label="Career domains">
-              <div className="courses-index__head">
-                <p className="courses-index__label">Catalog index</p>
-                <span className="courses-index__count">06 domains</span>
-              </div>
+            <aside className="domain-index" aria-label="Career domains">
+              <header className="domain-index__head">
+                <p className="domain-index__label">Explore by domain</p>
+                <p className="domain-index__count">
+                  <span className="domain-index__count-num">06</span>
+                  <span className="domain-index__count-label">Domains</span>
+                </p>
+              </header>
 
-              <ol className="courses-index__list">
+              <ol className="domain-index__grid">
                 {courses.map((course) => (
-                  <li key={course.slug}>
-                    <a href={`#${course.slug}`}>
-                      <span className="courses-index__number">{course.number}</span>
-                      <span className="courses-index__name">{course.title}</span>
-                      <ArrowRight className="courses-index__arrow" />
+                  <li className="domain-index__cell" key={course.slug}>
+                    <a
+                      className="domain-index__item"
+                      href={`#${course.slug}`}
+                      aria-label={`Jump to ${course.title}`}
+                    >
+                      <span className="domain-index__item-top">
+                        <span className="domain-index__num">{course.number}</span>
+                        <span className="domain-index__arrow" aria-hidden="true">
+                          <ArrowRight />
+                        </span>
+                      </span>
+
+                      <span className="domain-index__title-group">
+                        <span className="domain-index__name">{course.title}</span>
+                        <span className="domain-index__badge">{course.badge}</span>
+                      </span>
                     </a>
                   </li>
                 ))}
               </ol>
+
+              <p className="domain-index__hint">
+                <span>Select a domain to jump to its curriculum</span>
+                <span aria-hidden="true">↓</span>
+              </p>
             </aside>
 
             <div className="courses-hero__wave" aria-hidden="true">

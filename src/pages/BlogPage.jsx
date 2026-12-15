@@ -11,6 +11,7 @@ import { Link } from '../router'
 import './BlogPage.css'
 
 const topicOrder = ['Career', 'AI & Data', 'Security', 'Marketing', 'Embedded']
+const fieldCountWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
 
 const journalTopics = topicOrder
   .map((label) => ({
@@ -18,6 +19,9 @@ const journalTopics = topicOrder
     count: blogPosts.filter((post) => post.category === label).length,
   }))
   .filter((topic) => topic.count > 0)
+
+const fieldCountLabel =
+  fieldCountWords[journalTopics.length] ?? String(journalTopics.length)
 
 export function BlogPage() {
   useEffect(() => {
@@ -50,26 +54,43 @@ export function BlogPage() {
               </p>
             </div>
 
-            <aside className="blog-hero__topics" aria-label="Topics in the journal">
-              <div className="blog-hero__topics-head">
-                <p className="blog-hero__topics-label">Topics in the journal</p>
-                <span className="blog-hero__topics-count">{blogPosts.length} articles</span>
+            <aside className="journal-index" aria-label="Topics in the journal">
+              <header className="journal-index__head">
+                <p className="journal-index__label">Topics in the journal</p>
+                <span className="journal-index__fields">
+                  {String(journalTopics.length).padStart(2, '0')} fields
+                </span>
+              </header>
+
+              <div className="journal-index__lead">
+                <span className="journal-index__total">
+                  {String(blogPosts.length).padStart(2, '0')}
+                </span>
+                <p className="journal-index__lead-copy">
+                  articles to read across {fieldCountLabel} fields of work.
+                </p>
               </div>
 
-              <ul className="blog-topics">
+              <ul className="journal-index__list">
                 {journalTopics.map((topic) => (
-                  <li key={topic.label}>
-                    <span>{topic.label}</span>
-                    <span className="blog-topics__count">
+                  <li className="journal-index__row" key={topic.label}>
+                    <span className="journal-index__name">{topic.label}</span>
+                    <span className="journal-index__count">
                       {String(topic.count).padStart(2, '0')}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <p className="blog-hero__topics-note">
-                Start with the career guide, or jump into the field you want to explore.
-              </p>
+              <div className="journal-index__footer">
+                <p className="journal-index__note">
+                  Start with the career guide, or jump into the field you want to explore.
+                </p>
+                <a className="journal-index__link" href="#latest">
+                  Browse the latest notes
+                  <ArrowRight />
+                </a>
+              </div>
             </aside>
 
             <div className="blog-hero__wave" aria-hidden="true">
