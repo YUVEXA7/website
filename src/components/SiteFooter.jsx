@@ -1,19 +1,40 @@
 import { ArrowRight } from './Icons'
 import { BrandMark, LogoLockup } from './BrandLogo'
+import { Link } from '../router'
 import './SiteFooter.css'
 
 const year = new Date().getFullYear()
 
-export function SiteFooter({ inert = false }) {
+const homeLinks = [
+  { label: 'All courses', href: '/courses' },
+  { label: 'Featured courses', href: '#courses' },
+  { label: 'Career guidance', href: '#career' },
+  { label: 'Our vision', href: '#vision' },
+]
+
+const coursesLinks = [
+  { label: 'All courses', href: '#catalog' },
+  { label: 'Featured courses', href: '/#courses' },
+  { label: 'Career guidance', href: '/#career' },
+  { label: 'Our vision', href: '/#vision' },
+]
+
+export function SiteFooter({
+  inert = false,
+  isHome = true,
+  homeHref = isHome ? '#top' : '/',
+}) {
+  const exploreLinks = isHome ? homeLinks : coursesLinks
+
   return (
     <footer className="site-footer" id="contact" inert={inert}>
       <BrandMark className="site-footer__mark" />
 
       <div className="shell site-footer__inner">
         <div className="site-footer__top">
-          <a className="site-footer__brand" href="#top" aria-label="Yuvexa home">
+          <Link className="site-footer__brand" href={homeHref} aria-label="Yuvexa home">
             <LogoLockup className="site-footer__logo" />
-          </a>
+          </Link>
 
           <div className="site-footer__contact">
             <p className="site-footer__label">Start a conversation</p>
@@ -33,10 +54,11 @@ export function SiteFooter({ inert = false }) {
           <nav className="site-footer__nav" aria-label="Footer">
             <div className="site-footer__col">
               <h2>Explore</h2>
-              <a href="#services">Programs</a>
-              <a href="#courses">Top courses</a>
-              <a href="#career">Career guidance</a>
-              <a href="#vision">Our vision</a>
+              {exploreLinks.map((link) => (
+                <Link href={link.href} key={link.label}>
+                  {link.label}
+                </Link>
+              ))}
             </div>
 
             <div className="site-footer__col">

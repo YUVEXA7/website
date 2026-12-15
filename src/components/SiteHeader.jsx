@@ -1,21 +1,26 @@
 import { ArrowRight } from './Icons'
 import { LogoLockup } from './BrandLogo'
+import { Link } from '../router'
 
-export function SiteHeader({ inert = false }) {
+export function SiteHeader({
+  homeHref = '#top',
+  contactHref = '#contact',
+  inert = false,
+}) {
   return (
     <header className="site-header shell" inert={inert}>
-      <a className="brand" href="#top" aria-label="Yuvexa home">
+      <Link className="brand" href={homeHref} aria-label="Yuvexa home">
         <LogoLockup className="brand__logo" />
-      </a>
+      </Link>
 
       <div className="header-actions">
-        <a className="button button--outline button--contact" href="#contact">
+        <Link className="button button--outline button--contact" href={contactHref}>
           Contact Us
-        </a>
-        <a className="button button--dark button--header" href="#contact">
+        </Link>
+        <Link className="button button--dark button--header" href={contactHref}>
           Let&apos;s Talk
           <ArrowRight className="button__arrow" />
-        </a>
+        </Link>
       </div>
     </header>
   )

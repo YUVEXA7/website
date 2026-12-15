@@ -17,9 +17,16 @@ function canPlayIntro() {
   return true
 }
 
-export function useHeroIntro() {
-  const [stage, setStage] = useState(() => (canPlayIntro() ? 'logo' : 'off'))
-  const active = stage !== 'off'
+export function useHeroIntro(enabled = true) {
+  const [stage, setStage] = useState(() =>
+    enabled && canPlayIntro() ? 'logo' : 'off',
+  )
+  const active = enabled && stage !== 'off'
+
+  // Leaving the home page (or suppressing a replay) ends the intro cleanly.
+  useEffect(() => {
+    if (!enabled && stage !== 'off') setStage('off')
+  }, [enabled, stage])
 
   useEffect(() => {
     if (!active) return undefined
