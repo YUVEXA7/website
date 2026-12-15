@@ -976,11 +976,16 @@ h2 {
 
 @media (max-width: 1120px) {
   .primary-nav {
-    display: none;
+    margin-right: 18px;
+    margin-left: auto;
   }
 
-  .menu-button {
-    display: block;
+  .primary-nav__link {
+    font-size: 16px;
+  }
+
+  .header-actions {
+    margin-left: 0;
   }
 
   .header-actions .button--contact {
@@ -1169,6 +1174,14 @@ h2 {
     transform: none;
   }
 
+  .primary-nav {
+    margin-right: 12px;
+  }
+
+  .primary-nav__link {
+    font-size: 15px;
+  }
+
   .header-actions {
     gap: 10px;
   }
@@ -1306,6 +1319,14 @@ h2 {
     height: auto;
   }
 
+  .primary-nav {
+    margin-right: 10px;
+  }
+
+  .primary-nav__link {
+    font-size: 14.5px;
+  }
+
   .hero-title {
     font-size: clamp(2.22rem, 10.8vw, 2.8rem);
   }
@@ -1324,6 +1345,31 @@ h2 {
   .hero-ctas .button {
     min-width: 100%;
     flex-basis: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand__logo {
+    width: 114px;
+  }
+
+  .primary-nav {
+    margin-right: 8px;
+  }
+
+  .primary-nav__link {
+    font-size: 13.5px;
+  }
+
+  .button--header {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+
+  .button--header .button__arrow {
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
   }
 }
 

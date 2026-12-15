@@ -51,7 +51,19 @@ export function Link({ href, onClick, children, ...rest }) {
 
     const url = new URL(href, window.location.href)
     if (url.origin !== window.location.origin) return
-    if (normalizePathname(url.pathname) === normalizePathname(window.location.pathname)) return
+
+    if (normalizePathname(url.pathname) === normalizePathname(window.location.pathname)) {
+      if (url.hash) return
+
+      event.preventDefault()
+      if (window.location.hash) {
+        window.history.pushState({}, '', url.pathname + url.search)
+        window.dispatchEvent(new Event(NAVIGATE_EVENT))
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+      return
+    }
 
     event.preventDefault()
     window.history.pushState({}, '', url.pathname + url.search + url.hash)
