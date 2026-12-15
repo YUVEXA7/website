@@ -96,7 +96,7 @@ function App() {
                   </div>
                 </div>
 
-                <HeroArt />
+                <HeroArt introDone={!intro.active} />
               </section>
 
               <section className="services" id="services" aria-label="What we do">

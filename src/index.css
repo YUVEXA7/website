@@ -513,6 +513,12 @@ h2 {
   initial-value: 0;
 }
 
+@property --art-float-amp {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 7px;
+}
+
 .hero-art {
   --art-rx: 0deg;
   --art-ry: 0deg;
@@ -523,6 +529,7 @@ h2 {
   --art-light: 0;
   --art-settle: 0;
   --art-float-amp: 7px;
+  --art-scroll-matrix: 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -536,7 +543,28 @@ h2 {
     --art-lx 650ms cubic-bezier(0.22, 1, 0.36, 1),
     --art-ly 650ms cubic-bezier(0.22, 1, 0.36, 1),
     --art-light 450ms ease,
-    --art-settle 850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+    --art-settle 850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    --art-float-amp 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Once the tile has left the hero it becomes a settled backdrop: the idle
+   float softens to nothing and the pointer highlight/glow step away. */
+.hero-art.is-scrolled {
+  --art-float-amp: 0px;
+}
+
+.hero-art.is-scrolled::before {
+  animation: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.hero-art.is-scrolled .hero-art__light {
+  opacity: 0 !important;
+}
+
+.hero-art.is-scrolled .hero-art__image {
+  transition: none;
 }
 
 /* While the pointer is over the artwork, track it closely; on leave the
@@ -580,6 +608,7 @@ h2 {
   position: absolute;
   top: -3.46%;
   left: -6.13%;
+  z-index: -1;
   display: block;
   width: 113.72%;
   max-width: none;
@@ -629,6 +658,7 @@ h2 {
   0%,
   100% {
     transform:
+      matrix3d(var(--art-scroll-matrix))
       translate3d(
         var(--art-sx, 0px),
         calc(var(--art-sy, 0px) + var(--art-settle, 0) * 18px),
@@ -642,6 +672,7 @@ h2 {
 
   50% {
     transform:
+      matrix3d(var(--art-scroll-matrix))
       translate3d(
         var(--art-sx, 0px),
         calc(
@@ -685,6 +716,7 @@ h2 {
   position: absolute;
   top: -3.46%;
   left: -6.13%;
+  z-index: -1;
   width: 113.72%;
   aspect-ratio: 1452 / 1292;
   transform-origin: 50% 47%;
