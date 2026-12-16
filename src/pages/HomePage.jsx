@@ -77,7 +77,7 @@ export function HomePage({ intro }) {
                   </p>
 
                   <div className="hero-ctas">
-                    <Link className="button button--dark button--primary" href="/courses">
+                    <Link className="button button--dark button--primary" href="/signup">
                       Start Learning
                       <ArrowRight className="button__arrow" />
                     </Link>
@@ -88,6 +88,11 @@ export function HomePage({ intro }) {
                       Explore Programs
                     </Link>
                   </div>
+
+                  <p className="hero-student-link">
+                    Already a student?{' '}
+                    <Link href="/login">Sign in to your studio</Link>
+                  </p>
                 </div>
 
                 <HeroArt />

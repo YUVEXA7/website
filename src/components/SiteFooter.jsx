@@ -11,6 +11,7 @@ const homeLinks = [
   { label: 'Featured courses', href: '#courses' },
   { label: 'Career guidance', href: '#career' },
   { label: 'Our vision', href: '#vision' },
+  { label: 'Student login', href: '/login' },
 ]
 
 const coursesLinks = [
@@ -19,6 +20,7 @@ const coursesLinks = [
   { label: 'Featured courses', href: '/#courses' },
   { label: 'Career guidance', href: '/#career' },
   { label: 'Our vision', href: '/#vision' },
+  { label: 'Student login', href: '/login' },
 ]
 
 const blogLinks = [
@@ -27,6 +29,7 @@ const blogLinks = [
   { label: 'Career guidance', href: '/#career' },
   { label: 'Our vision', href: '/#vision' },
   { label: 'Back to journal', href: '/blog' },
+  { label: 'Student login', href: '/login' },
 ]
 
 export function SiteFooter({

@@ -218,6 +218,24 @@ h2 {
   margin-left: 0;
 }
 
+.header-student {
+  padding-bottom: 3px;
+  color: #4a3320;
+  border-bottom: 1px solid rgba(74, 51, 32, 0.4);
+  font-size: 14.5px;
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.header-student:hover {
+  color: #211005;
+  border-color: #211005;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -436,6 +454,26 @@ h2 {
   align-items: center;
   gap: 23px;
   margin-top: 44px;
+}
+
+.hero-student-link {
+  margin-top: 17px;
+  color: #846b54;
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.hero-student-link a {
+  color: #4a3320;
+  font-weight: 570;
+  border-bottom: 1px solid rgba(74, 51, 32, 0.38);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.hero-student-link a:hover {
+  color: #211005;
+  border-color: #211005;
 }
 
 .hero-ctas .button {
@@ -1142,6 +1180,10 @@ h2 {
 
   .header-actions {
     gap: 10px;
+  }
+
+  .header-student {
+    display: none;
   }
 
   .button--header {

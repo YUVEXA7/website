@@ -1,5 +1,6 @@
 import { ArrowRight } from './Icons'
 import { LogoLockup } from './BrandLogo'
+import { useCurrentStudent } from '../portal/store'
 import { Link, useLocation } from '../router'
 
 export function SiteHeader({
@@ -8,6 +9,7 @@ export function SiteHeader({
   inert = false,
 }) {
   const location = useLocation()
+  const student = useCurrentStudent()
   const isCourses = location.pathname === '/courses'
   const isBlog = location.pathname === '/blog' || location.pathname.startsWith('/blog/')
 
@@ -38,6 +40,13 @@ export function SiteHeader({
       </nav>
 
       <div className="header-actions">
+        <Link
+          className="header-student"
+          href={student ? '/portal' : '/login'}
+          aria-label={student ? 'Open your student studio' : 'Student sign in'}
+        >
+          {student ? 'My studio' : 'Student login'}
+        </Link>
         <Link className="button button--outline button--contact" href={contactHref}>
           Contact Us
         </Link>

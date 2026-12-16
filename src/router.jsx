@@ -38,6 +38,28 @@ export function useLocation() {
   return location
 }
 
+// Programmatic navigation for auth redirects and actions that should update
+// the URL without rendering an anchor.
+export function navigate(href, { replace = false } = {}) {
+  const url = new URL(href, window.location.href)
+  const next = url.pathname + url.search + url.hash
+
+  if (replace) {
+    window.history.replaceState(window.history.state, '', next)
+  } else {
+    window.history.pushState({}, '', next)
+  }
+
+  // Guard redirects run from mount effects, which can fire before the app's
+  // location listener has subscribed. Announcing on a microtask lets the
+  // listener attach first, so the new route actually renders.
+  if (typeof queueMicrotask === 'function') {
+    queueMicrotask(() => window.dispatchEvent(new Event(NAVIGATE_EVENT)))
+  } else {
+    window.dispatchEvent(new Event(NAVIGATE_EVENT))
+  }
+}
+
 // Client-side link for moving between pages. Same-page anchors are left to the
 // browser so the smooth-scroll CSS and native hash behavior still apply.
 export function Link({ href, onClick, children, ...rest }) {
@@ -56,6 +78,13 @@ export function Link({ href, onClick, children, ...rest }) {
       if (url.hash) return
 
       event.preventDefault()
+
+      if (url.search !== window.location.search) {
+        window.history.pushState({}, '', url.pathname + url.search)
+        window.dispatchEvent(new Event(NAVIGATE_EVENT))
+        return
+      }
+
       if (window.location.hash) {
         window.history.pushState({}, '', url.pathname + url.search)
         window.dispatchEvent(new Event(NAVIGATE_EVENT))
