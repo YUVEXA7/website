@@ -90,7 +90,7 @@ export function HomePage({ intro }) {
                   </div>
                 </div>
 
-                <HeroArt introDone={!intro.active} />
+                <HeroArt />
               </section>
 
               <section className="services" id="services" aria-label="What we do">
