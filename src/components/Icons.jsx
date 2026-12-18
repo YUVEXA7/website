@@ -86,6 +86,20 @@ export function LayersIcon({ className = '' }) {
   )
 }
 
+export function UserIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.6" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M5.2 19.4c1.3-2.9 3.8-4.4 6.8-4.4s5.5 1.5 6.8 4.4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function MenuIcon({ open = false }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

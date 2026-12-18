@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowRight, SparkleIcon } from '../components/Icons'
+import { ArrowRight } from '../components/Icons'
 import { PageBackground } from '../components/PageBackground'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -21,10 +21,7 @@ export function CoursesPage() {
         <main className="shell courses-main">
           <section className="courses-hero" aria-labelledby="courses-hero-title">
             <div className="courses-hero__copy">
-              <div className="eyebrow-pill">
-                <SparkleIcon className="eyebrow-pill__icon" />
-                <span>Specialized career domains</span>
-              </div>
+              <p className="page-kicker">Specialized career domains</p>
 
               <h1 className="courses-hero__title" id="courses-hero-title">
                 <span>Find your domain.</span>

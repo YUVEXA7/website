@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowRight, SparkleIcon } from '../components/Icons'
+import { ArrowRight } from '../components/Icons'
 import { JournalCard } from '../components/JournalCard'
 import { PageBackground } from '../components/PageBackground'
 import { SiteFooter } from '../components/SiteFooter'
@@ -37,10 +37,7 @@ export function BlogPage() {
         <main className="shell blog-main">
           <section className="blog-hero" aria-labelledby="blog-hero-title">
             <div className="blog-hero__copy">
-              <div className="eyebrow-pill">
-                <SparkleIcon className="eyebrow-pill__icon" />
-                <span>The Yuvexa Journal</span>
-              </div>
+              <p className="page-kicker">The Yuvexa Journal</p>
 
               <h1 className="blog-hero__title" id="blog-hero-title">
                 <span>Notes on skills,</span>
