@@ -4,12 +4,11 @@ import {
   BriefcaseIcon,
   CodeIcon,
   LayersIcon,
-  SparkleIcon,
 } from '../components/Icons'
+import { BeliefSection } from '../components/BeliefSection'
 import { CareerGuidanceSection } from '../components/CareerGuidanceSection'
 import { CoursesSection } from '../components/CoursesSection'
 import { HeroArt } from '../components/HeroArt'
-import { HeroIntro } from '../components/HeroIntro'
 import { PageBackground } from '../components/PageBackground'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -35,35 +34,26 @@ const services = [
   },
 ]
 
-export function HomePage({ intro }) {
+export function HomePage() {
   useEffect(() => {
     document.title = 'Yuvexa — Learn. Build. Get Placed.'
   }, [])
 
   return (
     <>
-      <div className={['page', intro.className].filter(Boolean).join(' ')} id="top">
-        <HeroIntro active={intro.active} />
+      <div className="page" id="top">
+        <PageBackground />
+        <SiteHeader
+          homeHref="#top"
+          contactHref="#contact"
+        />
 
-        <div className="page-shift">
-          <PageBackground />
-          <SiteHeader
-            homeHref="#top"
-            contactHref="#contact"
-            inert={intro.active}
-          />
-
-          <main className="shell" inert={intro.active}>
+        <main className="shell">
             <div className="hero-stage">
               <WaveField />
 
               <section className="hero" aria-labelledby="hero-title">
                 <div className="hero-copy">
-                  <div className="eyebrow-pill">
-                    <SparkleIcon className="eyebrow-pill__icon" />
-                    <span>For Students&nbsp; ·&nbsp; Graduates</span>
-                  </div>
-
                   <h1 className="hero-title" id="hero-title">
                     <span>Learn the Skills.</span>
                     <span>Build the Proof.</span>
@@ -117,25 +107,25 @@ export function HomePage({ intro }) {
 
             <VisionSection />
 
+            <BeliefSection />
+
             <CareerGuidanceSection />
 
             <CoursesSection />
 
-            <div className="page-closing">
-              <p>Your next chapter starts here.</p>
-              <a className="button button--dark page-closing__button" href="#contact">
-                Get started
-                <ArrowRight className="button__arrow" />
-              </a>
-            </div>
-          </main>
-        </div>
+          <div className="page-closing">
+            <p>Your next chapter starts here.</p>
+            <a className="button button--dark page-closing__button" href="#contact">
+              Get started
+              <ArrowRight className="button__arrow" />
+            </a>
+          </div>
+        </main>
       </div>
 
       <SiteFooter
         homeHref="#top"
         isHome
-        inert={intro.active}
       />
     </>
   )

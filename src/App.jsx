@@ -1,9 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { useHeroIntro } from './hooks/useHeroIntro'
+import { useLayoutEffect, useRef } from 'react'
+import { AboutPage } from './pages/AboutPage'
 import { BlogPage } from './pages/BlogPage'
 import { BlogPostPage } from './pages/BlogPostPage'
 import { CoursesPage } from './pages/CoursesPage'
 import { HomePage } from './pages/HomePage'
+import { ProjectsPage } from './pages/ProjectsPage'
+import { ServicesPage } from './pages/ServicesPage'
+import { WorkPage } from './pages/WorkPage'
 import { AuthPage } from './portal/AuthPage'
 import { PortalPage } from './portal/PortalPage'
 import { useLocation } from './router'
@@ -27,17 +30,8 @@ function App() {
     }
   }
 
-  // The logo intro only plays on a fresh load of the home page. Returning
-  // from another page lands straight on the home content.
-  const [introSeen, setIntroSeen] = useState(!isHome)
-  const intro = useHeroIntro(isHome && !introSeen)
-
-  useLayoutEffect(() => {
-    if (!isHome || !intro.active) setIntroSeen(true)
-  }, [isHome, intro.active])
-
-  // A fresh load of the home page always starts at the top with the intro.
-  // Drop any stale in-page #section from the URL so a reload does not skip it.
+  // A fresh load of the home page starts at the top without replaying the
+  // full-screen intro curtain. Drop any stale in-page #section from the URL.
   // Deep links such as /courses#catalog or /blog#latest are honored on first load.
   const previousPath = useRef(pathname)
 
@@ -99,9 +93,13 @@ function App() {
   }
 
   if (isCoursesPage) return <CoursesPage />
+  if (pathname === '/projects') return <ProjectsPage />
+  if (pathname === '/services') return <ServicesPage />
+  if (pathname === '/work') return <WorkPage />
+  if (pathname === '/about') return <AboutPage />
   if (isBlogPage) return <BlogPage />
   if (isBlogPost) return <BlogPostPage slug={blogSlug} />
-  return <HomePage intro={intro} />
+  return <HomePage />
 }
 
 export default App
