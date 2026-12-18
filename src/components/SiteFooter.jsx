@@ -1,5 +1,6 @@
 import { ArrowRight } from './Icons'
-import { BrandMark, LogoLockup } from './BrandLogo'
+import { BrandMark, LogoWordmark } from './BrandLogo'
+import { WaveField } from './WaveField'
 import { Link } from '../router'
 import './SiteFooter.css'
 
@@ -32,6 +33,15 @@ const blogLinks = [
   { label: 'Student login', href: '/login' },
 ]
 
+const pageLinks = [
+  { label: 'All courses', href: '/courses' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/work' },
+  { label: 'About us', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+]
+
 export function SiteFooter({
   inert = false,
   isHome = true,
@@ -44,22 +54,40 @@ export function SiteFooter({
       ? blogLinks
       : resolvedVariant === 'courses'
         ? coursesLinks
-        : homeLinks
+        : resolvedVariant === 'page'
+          ? pageLinks
+          : homeLinks
 
   return (
     <footer className="site-footer" id="contact" inert={inert}>
+      <div className="site-footer__flow" aria-hidden="true">
+        <WaveField />
+      </div>
       <BrandMark className="site-footer__mark" />
+
+      {/* Top edge cut exactly along the first wave border from WaveField. */}
+      <div className="site-footer__cut" aria-hidden="true">
+        <svg viewBox="0 0 1536 430" preserveAspectRatio="none" focusable="false">
+          <path
+            d="M0 78C145 52 230 53 342 116C456 180 545 190 663 146C793 97 873 31 1005 47C1141 64 1211 135 1317 142C1400 147 1473 115 1536 83V430H0Z"
+            fill="#e5ceb4"
+          />
+        </svg>
+      </div>
 
       <div className="shell site-footer__inner">
         <div className="site-footer__top">
           <Link className="site-footer__brand" href={homeHref} aria-label="Yuvexa home">
-            <LogoLockup className="site-footer__logo" />
+            <span className="brand-tile site-footer__tile" aria-hidden="true">
+              <BrandMark className="brand-tile__mark" gradient />
+            </span>
+            <LogoWordmark className="brand-word site-footer__word" />
           </Link>
 
           <div className="site-footer__contact">
             <p className="site-footer__label">Start a conversation</p>
-            <a className="site-footer__email" href="mailto:chiragshetty@yuvexa.co.in">
-              chiragshetty@yuvexa.co.in
+            <a className="site-footer__email" href="mailto:support@yuvexa.co.in">
+              support@yuvexa.co.in
               <ArrowRight />
             </a>
           </div>
@@ -83,7 +111,7 @@ export function SiteFooter({
 
             <div className="site-footer__col">
               <h2>Connect</h2>
-              <a href="mailto:chiragshetty@yuvexa.co.in">Email us</a>
+              <a href="mailto:support@yuvexa.co.in">Contact Us</a>
               <a href="#top">Back to top&nbsp; ↑</a>
             </div>
           </nav>
