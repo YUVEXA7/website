@@ -320,7 +320,7 @@
   color: #fff9ef;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: #492914;
+  background: var(--green, #3b543e);
   font-size: 15.5px;
   font-weight: 520;
   letter-spacing: -0.012em;
@@ -336,7 +336,7 @@
 }
 
 .auth-submit:hover:not(:disabled) {
-  background: #3a2010;
+  background: var(--green-deep, #2e4331);
   transform: translateY(-2px);
 }
 
